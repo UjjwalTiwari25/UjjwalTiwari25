@@ -1,34 +1,42 @@
 {
   "username": "UjjwalTiwari25",
   "name": "UJJWAL",
-  "role": "Full stack developer building SaaS and AI tools",
+  "roles": [
+    "Full stack developer",
+    "I ship multi-tenant SaaS",
+    "I build AI agents and RAG"
+  ],
+  "timezone": "Asia/Kolkata",
   "location": "Noida, India",
-  "photo": { "file": "avatar.png", "crop": { "left": 0.2, "top": 0.035, "size": 0.65 } },
+  "photo": {
+    "file": "avatar.png",
+    "crop": {"left": 0.2, "top": 0.035, "size": 0.65}
+  },
   "about": [
-    { "message": "building a portfolio that draws itself as you scroll", "date": "now" },
-    { "message": "learning AI engineering: streaming, guardrails, retrieval", "date": "2026" },
-    { "message": "shipped DevFlow, a CI/CD dashboard for GitHub repos", "date": "Jul 2026" },
-    { "message": "joined HangingPanda as a full stack developer", "date": "Aug 2025" },
-    { "message": "3rd place at Hackblitz with an AI dermatology assistant", "date": "2024" },
-    { "message": "init: opened my GitHub account", "date": "Aug 2022" }
+    {"message": "building a portfolio that draws itself as you scroll", "date": "now"},
+    {"message": "learning AI engineering: streaming, guardrails, retrieval", "date": "2026"},
+    {"message": "shipped DevFlow, a CI/CD dashboard for GitHub repos", "date": "Jul 2026"},
+    {"message": "joined HangingPanda as a full stack developer", "date": "Aug 2025"},
+    {"message": "3rd place at Hackblitz with an AI dermatology assistant", "date": "2024"},
+    {"message": "init: opened my GitHub account", "date": "Aug 2022"}
   ],
   "stack": [
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "Java", "icon": "openjdk" },
-    { "name": "React", "icon": "react" },
-    { "name": "Next.js", "icon": "nextdotjs" },
-    { "name": "Tailwind", "icon": "tailwindcss" },
-    { "name": "Node.js", "icon": "nodedotjs" },
-    { "name": "Express", "icon": "express" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "MongoDB", "icon": "mongodb" },
-    { "name": "Redis", "icon": "redis" },
-    { "name": "Prisma", "icon": "prisma" },
-    { "name": "Docker", "icon": "docker" },
-    { "name": "GH Actions", "icon": "githubactions" },
-    { "name": "LangChain", "icon": "langchain" },
-    { "name": "Claude", "icon": "claude" }
+    {"name": "TypeScript", "icon": "typescript"},
+    {"name": "JavaScript", "icon": "javascript"},
+    {"name": "Java", "icon": "openjdk"},
+    {"name": "React", "icon": "react"},
+    {"name": "Next.js", "icon": "nextdotjs"},
+    {"name": "Tailwind", "icon": "tailwindcss"},
+    {"name": "Node.js", "icon": "nodedotjs"},
+    {"name": "Express", "icon": "express"},
+    {"name": "PostgreSQL", "icon": "postgresql"},
+    {"name": "MongoDB", "icon": "mongodb"},
+    {"name": "Redis", "icon": "redis"},
+    {"name": "Prisma", "icon": "prisma"},
+    {"name": "Docker", "icon": "docker"},
+    {"name": "GH Actions", "icon": "githubactions"},
+    {"name": "LangChain", "icon": "langchain"},
+    {"name": "Claude", "icon": "claude"}
   ],
   "projects": [
     {
@@ -61,19 +69,27 @@
     }
   ],
   "links": [
-    { "name": "Instagram", "icon": "instagram", "url": "https://instagram.com/ujjwal.tiwari_25" },
-    { "name": "GitHub", "icon": "github", "url": "https://github.com/UjjwalTiwari25" },
-    { "name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/ujjwaltiwari25/" },
-    { "name": "YouTube", "icon": "youtube", "url": "https://www.youtube.com/@ujjwaltiwari7916" }
+    {"name": "Instagram", "icon": "instagram", "url": "https://instagram.com/ujjwal.tiwari_25"},
+    {"name": "GitHub", "icon": "github", "url": "https://github.com/UjjwalTiwari25"},
+    {"name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/ujjwaltiwari25/"},
+    {"name": "YouTube", "icon": "youtube", "url": "https://www.youtube.com/@ujjwaltiwari7916"}
   ],
   "colors": {
     "light": {
-      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#ffffff",
+      "border": "#d1d9e0",
+      "text": "#1f2328",
+      "muted": "#59636e",
+      "accent": "#8250df",
+      "squares": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]
     },
     "dark": {
-      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#0d1117",
+      "border": "#30363d",
+      "text": "#f0f6fc",
+      "muted": "#9198a1",
+      "accent": "#ab7df8",
+      "squares": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
     }
   }
 }

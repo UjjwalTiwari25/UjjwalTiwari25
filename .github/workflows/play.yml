@@ -1,0 +1,43 @@
+name: Connect Four
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# Shares a queue with the daily redraw, so two runs never push at once.
+# A run plays every waiting move, so a skipped run loses nothing.
+concurrency:
+  group: profile-cards
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'connect4|')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node profile/play.mjs
+      - run: node profile/render.mjs game
+      - name: Save the board
+        run: |
+          git add profile/game profile/cards
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Play Connect Four'
+          git pull --rebase
+          git push
+      - run: node profile/play.mjs reply

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const here = (path) => new URL(path, import.meta.url);
-const readme = readFileSync(here('../README.md'), 'utf8');
+const readme = readFileSync(here('../README.md'), 'utf8').split('<details>')[0];
 const embed = (path) => `data:image/svg+xml;base64,${readFileSync(here(`../${path}`)).toString('base64')}`;
 const show = (theme) =>
   readme.replace(/<picture><source [^>]*srcset="([^"]+)"><img src="([^"]+)"/g, (_, dark, light) => `<picture><img src="${embed(theme === 'dark' ? dark : light)}"`);

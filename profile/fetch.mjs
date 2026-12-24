@@ -6,79 +6,104 @@ const here = (path) => new URL(path, import.meta.url);
 
 export const PROFILE = `query Profile($login: String!) {
   user(login: $login) {
-    followers { totalCount }
+    id
+    createdAt
     pullRequests { totalCount }
     issues { totalCount }
-    contributionsCollection {
-      contributionYears
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount contributionLevel } }
+    contributionsCollection { contributionYears }
+  }
+}`;
+
+export const REPOS = `query Repos($login: String!, $id: ID!, $after: String) {
+  user(login: $login) {
+    repositories(first: 50, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, orderBy: { field: PUSHED_AT, direction: DESC }) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        name
+        stargazerCount
+        forkCount
+        languages(first: 20, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } }
+        defaultBranchRef { target { ... on Commit { history(first: 100, author: { id: $id }) { totalCount nodes { abbreviatedOid messageHeadline authoredDate } } } } }
       }
     }
   }
 }`;
 
-export const REPOS = `query Repos($login: String!, $after: String) {
-  user(login: $login) {
-    repositories(first: 100, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
-      totalCount
-      pageInfo { hasNextPage endCursor }
-      nodes { stargazerCount languages(first: 20, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name } } } }
-    }
-  }
-}`;
-
 // One contributionsCollection covers at most a year, so ask for each year by alias.
-export const commitsQuery = (years) => `query Commits($login: String!) {
+export const yearsQuery = (years) => `query Years($login: String!) {
   user(login: $login) {
-${years.map((y) => `    y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") { totalCommitContributions }`).join('\n')}
+${years.map((y) => `    y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") {
+      totalCommitContributions
+      contributionCalendar { weeks { contributionDays { date contributionCount contributionLevel } } }
+    }`).join('\n')}
   }
 }`;
 
 const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
 
-export async function collect(login, query) {
+export async function collect(login, query, today = new Date().toISOString().slice(0, 10)) {
   const { user } = await query(PROFILE, { login });
   if (!user) throw new Error(`GitHub has no user called ${login}.`);
 
-  const repos = [];
-  let repoCount = 0;
+  const nodes = [];
   for (let after = null, more = true; more; ) {
-    const page = (await query(REPOS, { login, after })).user.repositories;
-    repos.push(...page.nodes);
-    repoCount = page.totalCount;
+    const page = (await query(REPOS, { login, id: user.id, after })).user.repositories;
+    nodes.push(...page.nodes);
     after = page.pageInfo.endCursor;
     more = page.pageInfo.hasNextPage;
   }
 
-  const { contributionYears, contributionCalendar } = user.contributionsCollection;
-  const perYear = contributionYears.length ? (await query(commitsQuery(contributionYears), { login })).user : {};
+  const { contributionYears } = user.contributionsCollection;
+  const collections = contributionYears.length ? (await query(yearsQuery(contributionYears), { login })).user : {};
+  const years = {};
+  let commitCount = 0;
+  for (const year of [...contributionYears].sort((a, b) => a - b)) {
+    const { totalCommitContributions, contributionCalendar } = collections[`y${year}`];
+    commitCount += totalCommitContributions;
+    years[year] = contributionCalendar.weeks
+      .flatMap((week) => week.contributionDays)
+      .filter((d) => d.date <= today)
+      .map((d) => ({ date: d.date, count: d.contributionCount, level: LEVELS.indexOf(d.contributionLevel) }));
+  }
 
   const languages = {};
-  for (const repo of repos) for (const { size, node } of repo.languages.edges) languages[node.name] = (languages[node.name] ?? 0) + size;
+  const commits = [];
+  const repos = nodes.map((repo) => {
+    const history = repo.defaultBranchRef?.target?.history;
+    for (const c of history?.nodes ?? []) commits.push({ repo: repo.name, oid: c.abbreviatedOid, message: c.messageHeadline, date: c.authoredDate });
+    for (const { size, node } of repo.languages.edges) {
+      languages[node.name] ??= { size: 0, color: node.color };
+      languages[node.name].size += size;
+    }
+    return {
+      name: repo.name,
+      stars: repo.stargazerCount,
+      forks: repo.forkCount,
+      commits: history?.totalCount ?? 0,
+      languages: Object.fromEntries(repo.languages.edges.map(({ size, node }) => [node.name, size])),
+    };
+  });
 
   return {
+    createdAt: user.createdAt,
     stats: {
-      commits: Object.values(perYear).reduce((sum, year) => sum + year.totalCommitContributions, 0),
+      commits: commitCount,
       pullRequests: user.pullRequests.totalCount,
       issues: user.issues.totalCount,
-      stars: repos.reduce((sum, repo) => sum + repo.stargazerCount, 0),
-      repos: repoCount,
-      followers: user.followers.totalCount,
+      stars: repos.reduce((sum, repo) => sum + repo.stars, 0),
+      repos: repos.length,
     },
     languages,
-    total: contributionCalendar.totalContributions,
-    days: contributionCalendar.weeks.flatMap((week) =>
-      week.contributionDays.map((day) => ({ date: day.date, count: day.contributionCount, level: LEVELS.indexOf(day.contributionLevel) })),
-    ),
+    years,
+    repos,
+    commits: commits.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
   };
 }
 
 async function main() {
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
-    console.log('No GITHUB_TOKEN, so nothing was fetched. The cards will use sample data.');
+    console.log('No GITHUB_TOKEN, so nothing was fetched.');
     return;
   }
   const { username } = JSON.parse(readFileSync(here('config.json'), 'utf8'));
@@ -87,7 +112,7 @@ async function main() {
       method: 'POST',
       headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
       body: JSON.stringify({ query, variables }),
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(60_000),
     });
     const body = await response.json().catch(() => ({}));
     if (!response.ok || body.errors) throw new Error(`GitHub answered ${response.status}: ${JSON.stringify(body.errors ?? body.message)}`);
@@ -95,7 +120,7 @@ async function main() {
   });
   mkdirSync(here('data/'), { recursive: true });
   writeFileSync(here('data/github.json'), `${JSON.stringify(data, null, 2)}\n`);
-  console.log(`Saved ${data.days.length} days and ${data.stats.repos} repos.`);
+  console.log(`Saved ${Object.keys(data.years).length} years, ${data.stats.repos} repos and ${data.commits.length} commits.`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();

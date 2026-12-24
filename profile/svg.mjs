@@ -8,7 +8,6 @@ const FONT = Object.fromEntries(
   [400, 700].map((w) => [w, readFileSync(require.resolve(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`))]),
 );
 
-const LOOP = 12; // seconds: build, hold, clear
 export const CHAR = 0.6; // JetBrains Mono advance width, in em
 
 // The plain attributes always describe the finished card. These only run when
@@ -21,6 +20,7 @@ const MOTION = {
   draw: '0%{transform:scaleY(0);animation-timing-function:linear}20%,90%{transform:scaleY(1);opacity:1}93%{transform:scaleY(1);opacity:0}to{transform:scaleY(0);opacity:0}',
   noise: '0%{opacity:0}3%,14%{opacity:1}26%,88%{opacity:.16}91%,to{opacity:0}',
   sweep: '0%,30%{transform:translateX(0);opacity:1}44%,to{transform:translateX(var(--go));opacity:1}',
+  grow: '0%{transform:scaleY(0)}5%{transform:scaleY(1.06)}6.5%,88%{transform:scaleY(1)}91%,to{transform:scaleY(0)}',
 };
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -38,6 +38,9 @@ export function squares(points, size, radius = size * 0.18) {
 export class Card {
   constructor(width, height, colors, label) {
     Object.assign(this, { width, height, colors, label });
+    this.loop = 12; // seconds: build, hold, clear
+    this.rules = []; // extra CSS that only applies when motion is welcome
+    this.frames = []; // extra @keyframes
     this.body = [];
     this.defs = [];
     this.delays = new Set();
@@ -78,7 +81,7 @@ export class Card {
   }
 
   heading(value, note) {
-    this.square(32, 31, 16, this.colors.squares[3], { motion: null });
+    this.square(32, 31, 16, this.colors.squares[4], { motion: null });
     this.text(60, 46, value, { size: 20, weight: 700 });
     if (note) this.text(this.width - 32, 46, note, { size: 17, fill: this.colors.muted, anchor: 'end' });
     return this;
@@ -93,10 +96,10 @@ export class Card {
       faces.push(`@font-face{font-family:J;font-weight:${weight};src:url(data:font/woff2;base64,${font.toString('base64')})}`);
     }
     const motions = [...this.motions].sort();
-    const motionCss = motions.length
-      ? `@media (prefers-reduced-motion:no-preference){${motions.map((m) => `.${m}{animation:${m} ${LOOP}s infinite both}`).join('')}${[...this.delays].sort((a, b) => a - b).map((d) => `.d${d}{animation-delay:${n(d / 20)}s}`).join('')}}${motions.map((m) => `@keyframes ${m}{${MOTION[m]}}`).join('')}`
+    const motionCss = motions.length || this.rules.length
+      ? `@media (prefers-reduced-motion:no-preference){${motions.map((m) => `.${m}{animation:${m} ${this.loop}s infinite both}`).join('')}${[...this.delays].sort((a, b) => a - b).map((d) => `.d${d}{animation-delay:${n(d / 20)}s}`).join('')}${this.rules.join('')}}${motions.map((m) => `@keyframes ${m}{${MOTION[m]}}`).join('')}${this.frames.join('')}`
       : '';
-    const css = `${faces.join('')}text{font-family:J,ui-monospace,monospace;font-variant-ligatures:none;white-space:pre}path{stroke-linejoin:round}.pop,.flip,.draw{transform-box:fill-box;transform-origin:center}.draw{transform-origin:50% 0}${motionCss}`;
+    const css = `${faces.join('')}text{font-family:J,ui-monospace,monospace;font-variant-ligatures:none;white-space:pre}path{stroke-linejoin:round}.pop,.flip,.draw,.grow,.type{transform-box:fill-box;transform-origin:center}.draw{transform-origin:50% 0}.grow{transform-origin:50% 100%}.type{transform-origin:0 50%}${motionCss}`;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(this.label)}"><style>${css}</style>${this.defs.length ? `<defs>${this.defs.join('')}</defs>` : ''}<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="16" fill="${colors.card}" stroke="${colors.border}" stroke-width="2"/>${this.body.join('')}</svg>\n`;
   }
 }
@@ -117,6 +120,27 @@ export function mix(a, b, t) {
   const [from, to] = [parse(a), parse(b)];
   return `#${from.map((v, i) => Math.round(v + (to[i] - v) * t).toString(16).padStart(2, '0')).join('')}`;
 }
+
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/**
+ * Moves a colour towards the text colour until it stands out from the card.
+ * Light cards ask for less, or yellow turns to mud. Every use has a text label beside it.
+ */
+export function visible(color, { card, text }) {
+  const contrast = (hex) => {
+    const [a, b] = [luminance(hex), luminance(card)].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  };
+  const enough = luminance(card) > 0.5 ? 1.6 : 3;
+  for (let t = 0; t < 1; t += 0.05) if (contrast(mix(color, text, t)) >= enough) return mix(color, text, t);
+  return text;
+}
+
+export const cut = (value, length) => (value.length > length ? `${value.slice(0, length - 3).trimEnd()}...` : value);
 
 export function wrap(value, columns) {
   const lines = [''];
