@@ -1,0 +1,24 @@
+{
+  "number": 1,
+  "board": "....................................B.Y...",
+  "over": null,
+  "line": [],
+  "drops": [
+    38,
+    36
+  ],
+  "record": {
+    "you": 0,
+    "bot": 0,
+    "draw": 0
+  },
+  "recent": [
+    {
+      "user": "UjjwalTiwari25",
+      "column": 4,
+      "reply": 2,
+      "result": null
+    }
+  ],
+  "lastIssue": 1
+}
