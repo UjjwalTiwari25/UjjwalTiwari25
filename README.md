@@ -9,11 +9,11 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: TypeScript, JavaScript, Java, React, Next.js, Tailwind, Node.js, Express, PostgreSQL, MongoDB, Redis, Prisma, Docker, GH Actions, LangChain, Claude."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats (sample data): 480 commits, 36 pull requests, 12 issues, 24 stars, 18 repos."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages (sample data): TypeScript 46%, JavaScript 27%, Java 14%, CSS 8%, HTML 5%."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 521 commits, 6 pull requests, 5 issues, 28 stars, 19 repos."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 59%, Java 25%, CSS 4%, TypeScript 4%, C 3%, Other 5%."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="The last year (sample data): 920 contributions, current streak 2 days, longest streak 7 days."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="The last year: 59 contributions, current streak 1 days, longest streak 4 days."></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
