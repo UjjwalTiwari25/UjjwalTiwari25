@@ -1,0 +1,79 @@
+{
+  "username": "UjjwalTiwari25",
+  "name": "UJJWAL",
+  "role": "Full stack developer building SaaS and AI tools",
+  "location": "Noida, India",
+  "photo": { "file": "avatar.png", "crop": { "left": 0.2, "top": 0.035, "size": 0.65 } },
+  "about": [
+    { "message": "building a portfolio that draws itself as you scroll", "date": "now" },
+    { "message": "learning AI engineering: streaming, guardrails, retrieval", "date": "2026" },
+    { "message": "shipped DevFlow, a CI/CD dashboard for GitHub repos", "date": "Jul 2026" },
+    { "message": "joined HangingPanda as a full stack developer", "date": "Aug 2025" },
+    { "message": "3rd place at Hackblitz with an AI dermatology assistant", "date": "2024" },
+    { "message": "init: opened my GitHub account", "date": "Aug 2022" }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Express", "icon": "express" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Prisma", "icon": "prisma" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "GH Actions", "icon": "githubactions" },
+    { "name": "LangChain", "icon": "langchain" },
+    { "name": "Claude", "icon": "claude" }
+  ],
+  "projects": [
+    {
+      "name": "DevFlow",
+      "url": "https://github.com/UjjwalTiwari25/DevFlow-CI-CD-Pipeline",
+      "description": "CI/CD dashboard demo: takes GitHub webhooks, tracks each pipeline step and reports back to the commit.",
+      "language": "JavaScript",
+      "tags": ["React", "Node.js", "PostgreSQL"]
+    },
+    {
+      "name": "Podcast",
+      "url": "https://github.com/UjjwalTiwari25/Podcast",
+      "description": "Publish podcasts, browse by category and listen in a player that follows you between pages.",
+      "language": "JavaScript",
+      "tags": ["MERN", "Redux", "JWT"]
+    },
+    {
+      "name": "DAV_Library",
+      "url": "https://github.com/UjjwalTiwari25/DAV_Library",
+      "description": "School library system with role-based access, covering 250+ books and 200+ students.",
+      "language": "JavaScript",
+      "tags": ["React", "Express", "MongoDB"]
+    },
+    {
+      "name": "51x2",
+      "url": "https://github.com/UjjwalTiwari25/51x2",
+      "description": "My data structures and algorithms practice: problems and solutions for interview prep.",
+      "language": "Java",
+      "tags": ["DSA", "Recursion"]
+    }
+  ],
+  "links": [
+    { "name": "Instagram", "icon": "instagram", "url": "https://instagram.com/ujjwal.tiwari_25" },
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/UjjwalTiwari25" },
+    { "name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/ujjwaltiwari25/" },
+    { "name": "YouTube", "icon": "youtube", "url": "https://www.youtube.com/@ujjwaltiwari7916" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
