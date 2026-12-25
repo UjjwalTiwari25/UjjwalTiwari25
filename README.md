@@ -6,21 +6,21 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me: building a portfolio that draws itself as you scroll (now); learning AI engineering: streaming, guardrails, retrieval (2026); shipped DevFlow, a CI/CD dashboard for GitHub repos (Jul 2026); joined HangingPanda as a full stack developer (Aug 2025); 3rd place at Hackblitz with an AI dermatology assistant (2024); init: opened my GitHub account (Aug 2022)."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/skyline-dark.svg"><img src="profile/cards/skyline-light.svg" width="100%" alt="Every week of contributions as a 3D skyline: 569 in total, 68 in the best week, 32 on the best day."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/skyline-dark.svg"><img src="profile/cards/skyline-light.svg" width="100%" alt="Every week of contributions as a 3D skyline: 762 in total, 195 in the best week, 112 on the best day."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 522 commits, 6 pull requests, 5 issues, 28 stars, 19 repos."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 59%, Java 25%, CSS 4%, TypeScript 4%, C 3%, Other 5%."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 707 commits, 12 pull requests, 6 issues, 29 stars, 20 repos."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 43%, JavaScript 34%, Java 13%, CSS 5%, C 2%, Other 3%."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/snake-dark.svg"><img src="profile/cards/snake-light.svg" width="100%" alt="A snake eats my busiest year: 332 contributions in 2024. Longest streak 27 days, current streak 1 day."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/snake-dark.svg"><img src="profile/cards/snake-light.svg" width="100%" alt="A snake eats my busiest year: 332 contributions in 2024. Longest streak 27 days, current streak 4 days."></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/hours-dark.svg"><img src="profile/cards/hours-light.svg" width="49%" alt="When I code: commits by hour and weekday, most of them around 19:00 in Asia/Kolkata."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/commits-dark.svg"><img src="profile/cards/commits-light.svg" width="49%" alt="Latest commits: UjjwalTiwari25: Green theme, 3D skyline, snake, achievements and Connect Four; DevFlow-CI-CD-Pipeline: chore: increase rate limit to 10000 to prevent block on rapid refresh; Podcast: chore: update node version to 24 to fix deprecation warning; sudo_code: Add implementation for TwoSum class with testing method; dav_frontend: New books category added."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/commits-dark.svg"><img src="profile/cards/commits-light.svg" width="49%" alt="Latest commits: portfolio: Merge pull request #6 from UjjwalTiwari25/feat/machine-car; UjjwalTiwari25: Green theme, 3D skyline, snake, achievements and Connect Four; DevFlow-CI-CD-Pipeline: chore: increase rate limit to 10000 to prevent block on rapid refresh; Podcast: chore: update node version to 24 to fix deprecation warning; sudo_code: Add implementation for TwoSum class with testing method."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg"><img src="profile/cards/achievements-light.svg" width="100%" alt="Achievements: Committer level 2, 522 commits; Star catcher level 2, 28 stars; Repo builder level 2, 19 repos; Polyglot level 3, 12 languages; On a roll level 3, 27 day streak; Big day level 2, 32 in one day; Night owl level 2, 99 late commits; Veteran level 2, 4 years here."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg"><img src="profile/cards/achievements-light.svg" width="100%" alt="Achievements: Committer level 2, 707 commits; Star catcher level 2, 29 stars; Repo builder level 2, 20 repos; Polyglot level 3, 14 languages; On a roll level 3, 27 day streak; Big day level 4, 112 in one day; Night owl level 3, 179 late commits; Veteran level 2, 4 years here."></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: TypeScript, JavaScript, Java, React, Next.js, Tailwind, Node.js, Express, PostgreSQL, MongoDB, Redis, Prisma, Docker, GH Actions, LangChain, Claude."></picture>
