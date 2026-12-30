@@ -13,7 +13,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 59%, Java 24%, HTML 4%, CSS 4%, TypeScript 4%, Other 5%."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/snake-dark.svg"><img src="profile/cards/snake-light.svg" width="100%" alt="A snake eats my busiest year: 332 contributions in 2024. Longest streak 27 days, current streak 3 days."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/snake-dark.svg"><img src="profile/cards/snake-light.svg" width="100%" alt="A snake eats my busiest year: 332 contributions in 2024. Longest streak 27 days, current streak 0 days."></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/hours-dark.svg"><img src="profile/cards/hours-light.svg" width="49%" alt="When I code: commits by hour and weekday, most of them around 19:00 in Asia/Kolkata."></picture>
