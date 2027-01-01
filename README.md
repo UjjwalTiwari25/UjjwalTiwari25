@@ -9,7 +9,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/skyline-dark.svg"><img src="profile/cards/skyline-light.svg" width="100%" alt="Every week of contributions as a 3D skyline: 585 in total, 68 in the best week, 32 on the best day."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 536 commits, 6 pull requests, 6 issues, 28 stars, 20 repos."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 536 commits, 6 pull requests, 6 issues, 29 stars, 20 repos."></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 60%, Java 23%, HTML 4%, CSS 4%, TypeScript 4%, Other 5%."></picture>
 </p>
 <p align="center">
@@ -20,7 +20,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/commits-dark.svg"><img src="profile/cards/commits-light.svg" width="49%" alt="Latest commits: gt3rs-drive: Update the page; UjjwalTiwari25: Green theme, 3D skyline, snake, achievements and Connect Four; DevFlow-CI-CD-Pipeline: chore: increase rate limit to 10000 to prevent block on rapid refresh; Podcast: chore: update node version to 24 to fix deprecation warning; sudo_code: Add implementation for TwoSum class with testing method."></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg"><img src="profile/cards/achievements-light.svg" width="100%" alt="Achievements: Committer level 2, 536 commits; Star catcher level 2, 28 stars; Repo builder level 2, 20 repos; Polyglot level 3, 12 languages; On a roll level 3, 27 day streak; Big day level 2, 32 in one day; Night owl level 3, 102 late commits; Veteran level 2, 4 years here."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg"><img src="profile/cards/achievements-light.svg" width="100%" alt="Achievements: Committer level 2, 536 commits; Star catcher level 2, 29 stars; Repo builder level 2, 20 repos; Polyglot level 3, 12 languages; On a roll level 3, 27 day streak; Big day level 2, 32 in one day; Night owl level 3, 102 late commits; Veteran level 2, 4 years here."></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: TypeScript, JavaScript, Java, React, Next.js, Tailwind, Node.js, Express, PostgreSQL, MongoDB, Redis, Prisma, Docker, GH Actions, LangChain, Claude."></picture>
